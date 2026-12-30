@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Поток · Новогодняя смена</title>
+    <link rel="icon" href="/art/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#orders"><img src="/art/logo.svg" alt="" width="46" />Поток</a>
+        <nav aria-label="Разделы">
+          <a href="#orders"><i data-icon="panels-top-left"></i>Заказы</a>
+          <a href="#couriers"><i data-icon="users"></i>Курьеры</a>
+          <a href="#districts"><i data-icon="map"></i>Районы</a>
+        </nav>
+        <button class="icon settings" data-do="settings" title="Настройки вместимости" aria-label="Настройки">
+          <i data-icon="settings"></i>
+        </button>
+        <div class="profile">
+          <span class="avatar rose">КД</span>
+          <div>Кудрякова Дарья<small>Менеджер</small></div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Новогодняя смена</h1>
+        <div id="actions"></div>
+      </div>
+      <section id="metrics" aria-label="Сводка по смене">
+        <div>Курьеров<strong id="courierCount"></strong></div>
+        <div>Заказов<strong id="orderCount"></strong></div>
+        <div>Свободно ячеек<strong id="available"></strong></div>
+        <div>Загрузка<strong id="load"></strong></div>
+        <img src="/art/courier.svg" alt="" />
+      </section>
+      <div class="toolbar">
+        <label class="search">
+          <i data-icon="search"></i>
+          <input id="query" type="search" aria-label="Поиск" placeholder="Поиск по заказам и курьерам" />
+        </label>
+        <label class="region">
+          <i data-icon="map-pin"></i>
+          <select id="district" aria-label="Фильтр по району">
+            <option value="">Все районы</option>
+          </select>
+          <i data-icon="chevron-down"></i>
+        </label>
+        <div class="toggle" role="group" aria-label="Отображение заказов">
+          <button data-do="board"><i data-icon="columns-3"></i>Доска</button>
+          <button data-do="list"><i data-icon="list"></i>Список</button>
+        </div>
+      </div>
+      <section id="content" aria-label="Результаты">Загружаем данные…</section>
+    </main>
+    <div id="menu" hidden></div>
+    <dialog aria-labelledby="modal-heading"></dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>
